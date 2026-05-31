@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRON DOCTRINE — Doctrina de Hierro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Outfit:wght@300;400;600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     PANTALLA 1: MENÚ PRINCIPAL
+═══════════════════════════════════════════════════════ -->
+<div id="screen-main-menu" class="fullscreen-screen active">
+    <div class="menu-background">
+        <div class="menu-grid-overlay"></div>
+    </div>
+    <div class="menu-content">
+        <div class="menu-logo-block">
+            <div class="logo-subtitle">ESTRATEGIA GEOPOLÍTICA GLOBAL</div>
+            <h1 class="logo-title">IRON DOCTRINE</h1>
+            <div class="logo-latin">Doctrina de Hierro</div>
+        </div>
+        <nav class="menu-nav">
+            <button class="menu-btn" id="btn-menu-campaign">
+                <span class="btn-icon">⚔</span>
+                <span class="btn-content">
+                    <span class="btn-title">CAMPAÑA</span>
+                    <span class="btn-desc">Inicia en el Año 0 y conquista el mundo</span>
+                </span>
+            </button>
+            <button class="menu-btn" id="btn-menu-sandbox">
+                <span class="btn-icon">🌍</span>
+                <span class="btn-content">
+                    <span class="btn-title">SANDBOX</span>
+                    <span class="btn-desc">Elige nación, era histórica y condiciones</span>
+                </span>
+            </button>
+            <button class="menu-btn" id="btn-menu-space">
+                <span class="btn-icon">🚀</span>
+                <span class="btn-content">
+                    <span class="btn-title">ESCENARIOS ESPACIALES</span>
+                    <span class="btn-desc">Coloniza la Luna y Marte</span>
+                </span>
+            </button>
+        </nav>
+
+        <!-- PANEL DE CONTROL DE AUDIO (MENÚ PRINCIPAL) -->
+        <div class="menu-audio-settings">
+            <div class="audio-settings-title">SISTEMA DE AUDIO TÁCTICO</div>
+            <div class="audio-settings-row">
+                <div class="audio-setting-col">
+                    <label for="menu-vol-music" class="audio-setting-label">Música</label>
+                    <div class="audio-control-inner">
+                        <input type="range" id="menu-vol-music" min="0" max="1" step="0.05" value="0.25" class="audio-slider">
+                        <button id="menu-btn-mute-music" class="audio-icon-btn" title="Silenciar Música">🔊</button>
+                    </div>
+                </div>
+                <div class="audio-setting-col">
+                    <label for="menu-vol-sfx" class="audio-setting-label">Efectos (SFX)</label>
+                    <div class="audio-control-inner">
+                        <input type="range" id="menu-vol-sfx" min="0" max="1" step="0.05" value="0.40" class="audio-slider">
+                        <button id="menu-btn-mute-sfx" class="audio-icon-btn" title="Silenciar Efectos">🔊</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-footer">MIMIR Engine v2.0 · Iron Doctrine</div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     PANTALLA 2: SELECCIÓN DE ERA Y NACIÓN (SANDBOX / CAMPAÑA)
+═══════════════════════════════════════════════════════ -->
+<div id="screen-nation-select" class="fullscreen-screen hidden">
+    <div class="overlay-card large-card">
+        <div class="card-topbar">
+            <button class="btn-back" id="btn-back-from-select">← Volver</button>
+            <h2 id="select-screen-title">Seleccione su Nación</h2>
+            <div></div>
+        </div>
+
+        <div id="era-selector-block">
+            <div class="section-label">ERA HISTÓRICA</div>
+            <div class="era-tabs">
+                <button class="era-tab active" data-era="imperial">Era Imperial (1800)</button>
+                <button class="era-tab" data-era="ancient">Era Antigua (Año 0)</button>
+                <button class="era-tab" data-era="modern">Era Moderna (2000)</button>
+            </div>
+        </div>
+
+        <div class="section-label" style="margin-top:16px">SELECCIONE SU SOBERANÍA</div>
+        <div id="country-select-grid" class="nation-grid"></div>
+
+        <div class="card-bottombar">
+            <div id="selected-nation-preview" class="nation-preview hidden">
+                <span class="preview-flag" id="preview-flag"></span>
+                <div class="preview-info">
+                    <div class="preview-name" id="preview-name">—</div>
+                    <div class="preview-stats" id="preview-stats">—</div>
+                </div>
+            </div>
+            <button class="btn-primary large-btn" id="btn-start-game" disabled>INICIAR CAMPAÑA</button>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     PANTALLA 3: SELECCIÓN DE ESCENARIO ESPACIAL
+═══════════════════════════════════════════════════════ -->
+<div id="screen-space-select" class="fullscreen-screen hidden">
+    <div class="overlay-card">
+        <div class="card-topbar">
+            <button class="btn-back" id="btn-back-from-space">← Volver</button>
+            <h2>Escenarios Espaciales</h2>
+            <div></div>
+        </div>
+        <div class="space-options">
+            <div class="space-card" id="btn-space-moon">
+                <div class="space-icon">🌕</div>
+                <h3>La Luna</h3>
+                <p>Las superpotencias terrestres compiten por el control de los territorios selenitas. Facciones nativas resisten la colonización con capacidad ofensiva organizada.</p>
+                <span class="space-tag">5 Potencias Humanas · 1 Facción Nativa</span>
+            </div>
+            <div class="space-card" id="btn-space-mars">
+                <div class="space-icon">🔴</div>
+                <h3>Marte</h3>
+                <p>Pioneros de cinco naciones intentan terraformar el planeta rojo mientras las civilizaciones marcianas organizan una resistencia implacable y contraatacan.</p>
+                <span class="space-tag">5 Potencias Humanas · Nativos Marcianos</span>
+            </div>
+        </div>
+        <div class="card-bottombar" style="justify-content: center;">
+            <p class="muted-text">Los escenarios espaciales usan las reglas estándar con ajustes temáticos de combate y diplomacia.</p>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     PANTALLA 4: JUEGO PRINCIPAL
+═══════════════════════════════════════════════════════ -->
+<div id="screen-game" class="fullscreen-screen hidden">
+    <div id="app-container">
+
+        <!-- CANVAS DEL MAPA -->
+        <main id="map-container">
+            <canvas id="map-canvas"></canvas>
+
+            <!-- Controles de cámara -->
+            <div id="map-controls">
+                <button id="btn-zoom-in" title="Acercar">+</button>
+                <button id="btn-zoom-out" title="Alejar">−</button>
+                <button id="btn-reset-view" title="Restaurar Vista">⌂</button>
+            </div>
+
+            <!-- Bitácora de campaña -->
+            <div id="combat-log-overlay">
+                <div class="log-header">REGISTRO DE CAMPAÑA</div>
+                <div id="combat-log-messages">
+                    <p class="system-message">Bienvenido a Iron Doctrine. Seleccione un territorio.</p>
+                </div>
+            </div>
+
+            <!-- Indicador de Era -->
+            <div id="era-indicator">
+                <span id="era-label">Era Imperial</span>
+                <span id="era-year">· Año 1800</span>
+            </div>
+
+            <!-- Indicador de Modo -->
+            <div id="mode-indicator" class="hidden">
+                <span id="mode-label">MODO OFENSIVO ACTIVO</span>
+                <span id="mode-hint">Clic en territorio vecino hostil para invadir</span>
+            </div>
+        </main>
+
+        <!-- BARRA LATERAL -->
+        <aside id="sidebar">
+            <header id="sidebar-header">
+                <div class="game-title-small">IRON DOCTRINE</div>
+                <div id="sidebar-country-banner">
+                    <div class="country-flag-lg" id="sidebar-flag"></div>
+                    <div class="country-header-info">
+                        <div id="sidebar-country-name" class="country-name-lg">—</div>
+                        <div id="sidebar-turn-info" class="turn-info">Turno 1</div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Panel de Recursos -->
+            <section class="sidebar-section" id="section-resources">
+                <div class="section-title">ECONOMÍA NACIONAL</div>
+                <div class="resource-grid">
+                    <div class="resource-block">
+                        <span class="res-label">Tesoro</span>
+                        <span id="res-treasury" class="res-value gold">0 ¤</span>
+                    </div>
+                    <div class="resource-block">
+                        <span class="res-label">Ingreso/Turno</span>
+                        <span id="res-income" class="res-value positive">+0 ¤</span>
+                    </div>
+                    <div class="resource-block">
+                        <span class="res-label">Territorios</span>
+                        <span id="res-territories" class="res-value">0</span>
+                    </div>
+                    <div class="resource-block">
+                        <span class="res-label">Ejército</span>
+                        <span id="res-army" class="res-value">0</span>
+                    </div>
+                </div>
+                <!-- Barra de Reputación -->
+                <div class="reputation-bar-container">
+                    <div class="rep-header">
+                        <span class="res-label">Reputación Internacional</span>
+                        <span id="rep-value-label" class="rep-badge">Neutral</span>
+                    </div>
+                    <div class="rep-bar-track">
+                        <div id="rep-bar-fill" class="rep-bar-fill" style="width:50%"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Panel de Territorio Seleccionado -->
+            <section class="sidebar-section" id="section-territory">
+                <div class="section-title">PROVINCIA SELECCIONADA</div>
+                <div id="no-selection-msg" class="empty-state">
+                    Haga clic en un territorio del mapa para administrarlo.
+                </div>
+                <div id="territory-info" class="hidden">
+                    <div class="province-header">
+                        <div class="province-owner-flag" id="prov-flag"></div>
+                        <div class="province-title-block">
+                            <div id="prov-name" class="province-name">—</div>
+                            <div id="prov-owner" class="province-owner muted">—</div>
+                        </div>
+                    </div>
+                    <div class="province-stats">
+                        <div class="pstat"><span class="ps-label">Guarnición</span><span id="prov-units" class="ps-val">0</span></div>
+                        <div class="pstat"><span class="ps-label">Ingresos</span><span id="prov-income" class="ps-val">0 ¤</span></div>
+                    </div>
+                    <!-- Acciones en territorio propio -->
+                    <div id="province-actions" class="hidden">
+                        <div class="actions-divider">ACCIONES ADMINISTRATIVAS</div>
+                        <div class="recruit-row">
+                            <input type="number" id="recruit-amount" min="1" max="99" value="5">
+                            <button id="btn-recruit" class="action-btn">Reclutar</button>
+                        </div>
+                        <div class="recruit-cost-hint">Costo: <span id="recruit-cost-display">50</span> ¤ (10 ¤/u)</div>
+                        <div class="action-btn-group">
+                            <button id="btn-attack-mode" class="action-btn danger-btn">⚔ Ofensiva</button>
+                            <button id="btn-move-mode" class="action-btn move-btn">→ Mover Tropas</button>
+                        </div>
+                        <div id="action-instruction" class="instruction-box hidden"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Panel Diplomático -->
+            <section class="sidebar-section" id="section-diplomacy">
+                <div class="section-title">DIPLOMACIA</div>
+                <div id="diplomacy-empty" class="empty-state">Seleccione un territorio ajeno para ver las opciones diplomáticas.</div>
+                <div id="diplomacy-panel" class="hidden">
+                    <div class="diplo-nation-row">
+                        <div class="diplo-flag" id="diplo-flag"></div>
+                        <div class="diplo-nation-info">
+                            <div id="diplo-nation-name" class="diplo-name">—</div>
+                            <div id="diplo-relation-badge" class="diplo-rel-badge">Neutral</div>
+                        </div>
+                        <div class="diplo-score-block">
+                            <span id="diplo-score" class="diplo-score">0</span>
+                        </div>
+                    </div>
+                    <div class="diplo-relation-bar-track">
+                        <div id="diplo-bar-fill" class="diplo-bar-fill"></div>
+                    </div>
+                    <div class="diplo-actions">
+                        <button id="btn-diplo-gift" class="action-btn diplo-btn">🎁 Enviar Regalo (25 ¤)</button>
+                        <button id="btn-diplo-insult" class="action-btn danger-btn diplo-btn">👊 Lanzar Insulto</button>
+                        <button id="btn-diplo-alliance" class="action-btn alliance-btn diplo-btn">🤝 Proponer Alianza</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ranking Mundial -->
+            <section class="sidebar-section flex-grow">
+                <div class="section-title">CLASIFICACIÓN GEOPOLÍTICA</div>
+                <div id="ranking-list" class="scrollable-list"></div>
+            </section>
+
+            <!-- PANEL DE CONTROL DE AUDIO (EN JUEGO) -->
+            <section class="sidebar-section" id="section-game-audio">
+                <div class="section-title">AUDIO TÁCTICO</div>
+                <div class="sidebar-audio-controls">
+                    <div class="sbar-audio-row">
+                        <span class="sbar-audio-label">Música</span>
+                        <input type="range" id="game-vol-music" min="0" max="1" step="0.05" value="0.25" class="audio-slider">
+                        <button id="game-btn-mute-music" class="audio-icon-btn" title="Silenciar Música">🔊</button>
+                    </div>
+                    <div class="sbar-audio-row">
+                        <span class="sbar-audio-label">Efectos</span>
+                        <input type="range" id="game-vol-sfx" min="0" max="1" step="0.05" value="0.40" class="audio-slider">
+                        <button id="game-btn-mute-sfx" class="audio-icon-btn" title="Silenciar Efectos">🔊</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pie de Barra Lateral -->
+            <footer id="sidebar-footer">
+                <button id="btn-end-turn" class="btn-primary">Finalizar Turno</button>
+                <button id="btn-to-menu" class="btn-secondary">Menú</button>
+            </footer>
+        </aside>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     OVERLAY: TUTORIAL INTERACTIVO
+═══════════════════════════════════════════════════════ -->
+<div id="tutorial-overlay" class="fullscreen-overlay hidden">
+    <div class="tutorial-card">
+        <div class="tutorial-step-indicator">
+            <span id="tut-step-num">1</span> / <span id="tut-step-total">6</span>
+        </div>
+        <div class="tutorial-icon" id="tut-icon">⚔</div>
+        <h3 id="tut-title">Bienvenido a Iron Doctrine</h3>
+        <p id="tut-body">En Iron Doctrine liderarás una nación soberana en un mundo geopolíticamente complejo. Tu objetivo es expandir tu territorio, gestionar tu economía y equilibrar la diplomacia.</p>
+        <div class="tutorial-nav">
+            <button id="btn-tut-skip" class="btn-secondary">Omitir Tutorial</button>
+            <button id="btn-tut-next" class="btn-primary">Continuar →</button>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     OVERLAY: FIN DE PARTIDA
+═══════════════════════════════════════════════════════ -->
+<div id="gameover-overlay" class="fullscreen-overlay hidden">
+    <div class="overlay-card text-center">
+        <div id="gameover-icon" class="gameover-icon">⚔</div>
+        <h2 id="gameover-title">Fin de la Campaña</h2>
+        <p id="gameover-message">Tu destino ha sido sellado por la historia.</p>
+        <div style="display:flex; gap:12px; justify-content:center; margin-top:20px;">
+            <button id="btn-restart-game" class="btn-primary">Nueva Campaña</button>
+            <button id="btn-to-menu-gameover" class="btn-secondary">Menú Principal</button>
+        </div>
+    </div>
+</div>
+
+<!-- SCRIPTS (carga secuencial sin módulos ES6) -->
+<script src="src/models/Country.js"></script>
+<script src="src/models/Territory.js"></script>
+<script src="src/core/WorldMapData.js"></script>
+<script src="src/core/MapManager.js"></script>
+<script src="src/core/MapRenderer.js"></script>
+<script src="src/core/CombatSystem.js"></script>
+<script src="src/core/EconomySystem.js"></script>
+<script src="src/core/DiplomacySystem.js"></script>
+<script src="src/ai/BasicAI.js"></script>
+<script src="src/core/SoundSystem.js"></script>
+<script src="src/core/TutorialManager.js"></script>
+<script src="src/core/GameEngine.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
